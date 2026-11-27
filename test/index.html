@@ -58,6 +58,18 @@ const groups = {
 "Symbols":[["❤️‍🔥","heart on fire"],["💯","hundred points"],["✅","check mark"],["❌","cross mark"],["⭐","star"],["♻️","recycling symbol"],["⚠️","warning"],["🔔","bell"],["💬","speech balloon"],["🔒","locked"],["♾️","infinity"],["➕","plus"],["➖","minus"],["❓","question mark"],["‼️","double exclamation"],["🔆","bright button"]],
 "Flags":[["🇮🇳","India flag"],["🇺🇸","United States flag"],["🇬🇧","United Kingdom flag"],["🇨🇦","Canada flag"],["🇦🇺","Australia flag"],["🇯🇵","Japan flag"],["🇫🇷","France flag"],["🇩🇪","Germany flag"],["🇧🇷","Brazil flag"],["🇮🇹","Italy flag"],["🇦🇪","United Arab Emirates flag"],["🇸🇬","Singapore flag"]]
 };
+// Add a dedicated collection of common human emojis with all five Unicode skin-tone modifiers.
+const skinToneModifiers = ["🏻","🏼","🏽","🏾","🏿"];
+const toneNames = ["light skin tone","medium-light skin tone","medium skin tone","medium-dark skin tone","dark skin tone"];
+const toneBaseEmojis = [
+  ["👋","waving hand"],["👍","thumbs up"],["👎","thumbs down"],
+  ["👏","clapping hands"],["🙌","raising hands"],["💪","flexed biceps"],
+  ["✌️","victory hand"],["🤞","crossed fingers"],["🫶","heart hands"],
+  ["🙏","folded hands"],["🕺","man dancing"]
+];
+groups["Skin tones"] = toneBaseEmojis.flatMap(([base,label]) =>
+  skinToneModifiers.map((modifier,index) => [base+modifier, label+" — "+toneNames[index]])
+);
 let category="Popular", selected="😀", emojiColor="#6c4df6";
 const grid=document.getElementById("grid"), search=document.getElementById("search"), tabs=document.getElementById("tabs");
 function renderTabs(){tabs.innerHTML="";Object.keys(groups).forEach(name=>{let b=document.createElement("button");b.className="tab"+(category===name?" active":"");b.textContent=name;b.onclick=()=>{category=name;search.value="";renderTabs();renderGrid()};tabs.appendChild(b)})}
