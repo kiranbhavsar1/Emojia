@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
       <h2>Emoji studio</h2><p class="sub">Make a colourful sticker from your pick.</p>
       <div class="preview" id="preview"><canvas id="emojiCanvas" width="512" height="512" aria-label="Coloured emoji preview"></canvas></div>
       <div class="field"><label>Background colour</label><div class="colors"><input type="color" id="bgColor" value="#f0edff"><button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-color="#f0edff" style="background:#f0edff" aria-label="Lavender"></button><button class="swatch" data-color="#fff0d9" style="background:#fff0d9" aria-label="Peach"></button><button class="swatch" data-color="#e2f8ec" style="background:#e2f8ec" aria-label="Mint"></button><button class="swatch" data-color="#ffe5ec" style="background:#ffe5ec" aria-label="Pink"></button><button class="swatch" data-color="#e2f1ff" style="background:#e2f1ff" aria-label="Light blue"></button><button class="swatch" data-color="#111827" style="background:#111827" aria-label="Midnight black" title="Midnight black"></button><button class="swatch" data-color="#1e293b" style="background:#1e293b" aria-label="Charcoal" title="Charcoal"></button><button class="swatch" data-color="#312e81" style="background:#312e81" aria-label="Dark indigo" title="Dark indigo"></button><button class="swatch" data-color="#3b0764" style="background:#3b0764" aria-label="Dark purple" title="Dark purple"></button><button class="swatch" data-color="#064e3b" style="background:#064e3b" aria-label="Dark green" title="Dark green"></button><button class="swatch" data-color="#3f1d2e" style="background:#3f1d2e" aria-label="Dark burgundy" title="Dark burgundy"></button></div><p class="hint">Includes light and dark backgrounds. Choose a dark shade to make light emojis stand out.</p></div>
-      <div class="field"><label>Sticker shape</label><select class="select" id="shape"><option value="circle">Perfect circle</option><option value="square">Square</option><option value="round" selected>Rounded square</option><option value="soft">Soft square</option></select></div>
+      <div class="field"><label>Sticker shape</label><select class="select" id="shape"><option value="transparent" selected>Transparent (no background)</option><option value="circle">Perfect circle</option><option value="square">Square</option><option value="round">Rounded square</option><option value="soft">Soft square</option></select></div>
       <div class="field"><label>Emoji size <span id="sizeValue">100%</span></label><input class="select" type="range" id="stickerSize" min="50" max="100" value="100" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Sticker padding <span id="paddingValue">8 px</span></label><input class="select" type="range" id="stickerPadding" min="0" max="40" value="8" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Horizontal position <span id="positionXValue">0</span></label><input class="select" type="range" id="positionX" min="-120" max="120" value="0" style="padding:0;accent-color:#6c4df6"></div>
@@ -192,10 +192,11 @@ function makeTintedEmojiCanvas(){
   return tmp;
 }
 function drawStickerBackground(ctx){
-  const bg=document.getElementById("bgColor").value;
   const shape=document.getElementById("shape").value;
-  // Keep the sticker shape large; the padding control is used as a safe
-  // breathing-space allowance for the emoji, not as a shrinking border.
+  // Transparent stickers intentionally leave the canvas clear.
+  if(shape==="transparent") return;
+  const bg=document.getElementById("bgColor").value;
+  // Keep the sticker shape large; padding controls the safe gap around the emoji.
   const inset=8;
   const side=512-inset*2;
   ctx.save();
@@ -233,7 +234,7 @@ function drawEmojiPlacement(ctx){
   const left=(bounds.left-256)*scale, right=(bounds.right-256)*scale;
   const top=(bounds.top-256)*scale, bottom=(bounds.bottom-256)*scale;
   // Keep only a slim clear gap between the emoji and the sticker edge.
-  const safeEdge=248-padding;
+  const safeEdge=(document.getElementById("shape").value==="transparent"?256:248)-padding;
   const minX=-safeEdge-left, maxX=safeEdge-right;
   const minY=-safeEdge-top, maxY=safeEdge-bottom;
   const x=Math.max(minX,Math.min(maxX,requestedX));
