@@ -62,7 +62,7 @@ const groups = {
 // Skin tones are chosen in Emoji Studio, not in the original emoji library.
 const skinToneModifiers = ["🏻","🏼","🏽","🏾","🏿"];
 const skinToneNames = ["Light","Medium-light","Medium","Medium-dark","Dark"];
-const toneSupportedBases = new Set(["👋","👍","👎","👏","🙌","💪","✌️","🤞","🫶","🙏","🕺"]);
+const toneSupportedBases = new Set(["👋","👍","👎","👏","🙌","💪","✌️","🤞","🫶","🙏","🕺","🫡"]);
 let skinToneModifier = "";
 function getSelectedEmoji(){return selected + (toneSupportedBases.has(selected) ? skinToneModifier : "");}
 function renderSkinToneButtons(){
