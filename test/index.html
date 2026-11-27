@@ -39,8 +39,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
       <div class="field"><label>Sticker shape</label><select class="select" id="shape"><option value="circle">Perfect circle</option><option value="square">Square</option><option value="round" selected>Rounded square</option><option value="soft">Soft square</option></select></div>
       <div class="field"><label>Emoji size <span id="sizeValue">100%</span></label><input class="select" type="range" id="stickerSize" min="50" max="100" value="100" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Sticker padding <span id="paddingValue">24 px</span></label><input class="select" type="range" id="stickerPadding" min="0" max="100" value="24" style="padding:0;accent-color:#6c4df6"></div>
-      <div class="field"><label>Horizontal position <span id="positionXValue">0</span></label><input class="select" type="range" id="positionX" min="-40" max="40" value="0" style="padding:0;accent-color:#6c4df6"></div>
-      <div class="field"><label>Vertical position <span id="positionYValue">0</span></label><input class="select" type="range" id="positionY" min="-40" max="40" value="0" style="padding:0;accent-color:#6c4df6"></div>
+      <div class="field"><label>Horizontal position <span id="positionXValue">0</span></label><input class="select" type="range" id="positionX" min="-120" max="120" value="0" style="padding:0;accent-color:#6c4df6"></div>
+      <div class="field"><label>Vertical position <span id="positionYValue">0</span></label><input class="select" type="range" id="positionY" min="-120" max="120" value="0" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Emoji colour</label><div class="colors"><input type="color" id="emojiColor" value="#6c4df6"><button class="swatch" data-emoji-color="#6c4df6" style="background:#6c4df6" aria-label="Purple"></button><button class="swatch" data-emoji-color="#ef4444" style="background:#ef4444" aria-label="Red"></button><button class="swatch" data-emoji-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button><button class="swatch" data-emoji-color="#16a34a" style="background:#16a34a" aria-label="Green"></button><button class="swatch" data-emoji-color="#f59e0b" style="background:#f59e0b" aria-label="Gold"></button><button class="swatch" data-emoji-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-emoji-color="#fff7cc" style="background:#fff7cc" aria-label="Cream" title="Cream"></button><button class="swatch" data-emoji-color="#ffd6e7" style="background:#ffd6e7" aria-label="Light pink" title="Light pink"></button><button class="swatch" data-emoji-color="#bfdbfe" style="background:#bfdbfe" aria-label="Baby blue" title="Baby blue"></button><button class="swatch" data-emoji-color="#ddd6fe" style="background:#ddd6fe" aria-label="Lavender" title="Lavender"></button><button class="swatch" data-emoji-color="#bbf7d0" style="background:#bbf7d0" aria-label="Mint" title="Mint"></button></div><p class="hint">Try white, cream or pastel emoji colours on a dark background.</p></div>
       <div class="field"><label>Emoji colour style</label><select class="select" id="emojiColorStyle"><option value="solid" selected>Solid colour</option><option value="gradient">Gradient colour</option></select></div>
       <div class="field" id="gradientControls" hidden><label>Gradient colours</label><div class="colors"><input type="color" id="gradientStart" value="#ff4d9d" aria-label="Gradient start colour"><span class="hint">to</span><input type="color" id="gradientEnd" value="#6c4df6" aria-label="Gradient end colour"></div><p class="hint">Quick pastel combinations</p><div class="gradient-presets"><button type="button" class="preset" data-gradient-preset="#ffd6e7|#ddd6fe">Baby pink → Lavender</button><button type="button" class="preset" data-gradient-preset="#fff7cc|#fed7aa">Cream → Peach</button><button type="button" class="preset" data-gradient-preset="#bbf7d0|#bfdbfe">Mint → Baby blue</button><button type="button" class="preset" data-gradient-preset="#fef08a|#fbcfe8">Light yellow → Pink</button><button type="button" class="preset" data-gradient-preset="#ffffff|#bae6fd">White → Sky blue</button><button type="button" class="preset" data-gradient-preset="#fbcfe8|#bfdbfe">Soft pink → Powder blue</button><button type="button" class="preset" data-gradient-preset="#ffedd5|#fef3c7">Pale peach → Butter yellow</button><button type="button" class="preset" data-gradient-preset="#e9d5ff|#fce7f3">Lilac → Blush pink</button><button type="button" class="preset" data-gradient-preset="#cffafe|#dbeafe">Ice blue → Pale blue</button><button type="button" class="preset" data-gradient-preset="#d1fae5|#f0fdf4">Soft mint → Very light green</button><button type="button" class="preset" data-gradient-preset="#fef9c3|#ecfccb">Vanilla → Pale lime</button><button type="button" class="preset" data-gradient-preset="#f3e8ff|#e0f2fe">Pale violet → Cloud blue</button></div><p class="hint">Choose a preset or customise both colours above.</p></div>
@@ -192,10 +192,11 @@ function makeTintedEmojiCanvas(){
   return tmp;
 }
 function drawStickerBackground(ctx){
-  const padding=Number(document.getElementById("stickerPadding").value);
   const bg=document.getElementById("bgColor").value;
   const shape=document.getElementById("shape").value;
-  const inset=padding;
+  // Keep the sticker shape large; the padding control is used as a safe
+  // breathing-space allowance for the emoji, not as a shrinking border.
+  const inset=8;
   const side=512-inset*2;
   ctx.save();
   ctx.fillStyle=bg;
@@ -206,12 +207,38 @@ function drawStickerBackground(ctx){
   ctx.fill();
   ctx.restore();
 }
+function getEmojiVisibleBounds(canvas){
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let minX=canvas.width,minY=canvas.height,maxX=-1,maxY=-1;
+  for(let y=0;y<canvas.height;y++){
+    for(let x=0;x<canvas.width;x++){
+      if(data[(y*canvas.width+x)*4+3]>8){
+        if(x<minX)minX=x;if(x>maxX)maxX=x;
+        if(y<minY)minY=y;if(y>maxY)maxY=y;
+      }
+    }
+  }
+  if(maxX<0)return {left:128,right:384,top:128,bottom:384};
+  return {left:minX,right:maxX,top:minY,bottom:maxY};
+}
 function drawEmojiPlacement(ctx){
   const size=Number(document.getElementById("stickerSize").value);
-  const x=Number(document.getElementById("positionX").value);
-  const y=Number(document.getElementById("positionY").value);
-  const drawSize=512*(size/100);
-  ctx.drawImage(makeTintedEmojiCanvas(),256-drawSize/2+x,256-drawSize/2+y,drawSize,drawSize);
+  const padding=Number(document.getElementById("stickerPadding").value);
+  const requestedX=Number(document.getElementById("positionX").value);
+  const requestedY=Number(document.getElementById("positionY").value);
+  const emojiCanvas=makeTintedEmojiCanvas();
+  const drawSize=512*(size/100), scale=drawSize/512;
+  const bounds=getEmojiVisibleBounds(emojiCanvas);
+  const halfW=Math.max(0,(bounds.right-bounds.left+1)*scale/2);
+  const halfH=Math.max(0,(bounds.bottom-bounds.top+1)*scale/2);
+  const safeRadius=256-8-padding;
+  // Constrain the visible emoji, not its transparent canvas, inside the shape.
+  const maxX=Math.max(0,Math.min(safeRadius-halfW,safeRadius-halfH));
+  const maxY=Math.max(0,Math.min(safeRadius-halfW,safeRadius-halfH));
+  const x=Math.max(-maxX,Math.min(maxX,requestedX));
+  const y=Math.max(-maxY,Math.min(maxY,requestedY));
+  ctx.drawImage(emojiCanvas,256-drawSize/2+x,256-drawSize/2+y,drawSize,drawSize);
 }
 function updateStickerControls(){
   document.getElementById("sizeValue").textContent=document.getElementById("stickerSize").value+"%";
