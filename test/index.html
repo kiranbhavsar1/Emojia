@@ -14,7 +14,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo
 .searchwrap{max-width:680px;margin:28px auto 0;position:relative}.searchwrap input{width:100%;padding:18px 22px 18px 52px;border:0;border-radius:16px;font-size:16px;outline:none;box-shadow:0 10px 30px #1c104a44}.searchicon{position:absolute;left:19px;top:15px;font-size:20px;color:#777}
 main{max-width:1160px;margin:28px auto;padding:0 22px 60px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;color:#55566c;cursor:pointer;font-weight:650}.tab.active{background:#eeeaff;color:var(--brand);border-color:#d8d0ff}.count{font-size:13px;color:var(--muted)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.library{padding:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px}.sectionhead h2{font-size:18px;margin:0}.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.emoji{height:62px;border:1px solid transparent;border-radius:13px;background:#fafaff;font-size:31px;cursor:pointer;transition:.15s}.emoji:hover{background:#f0edff;border-color:#d8d0ff;transform:translateY(-2px)}.emoji:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid #aa9bff;outline-offset:2px}
-.editor{padding:20px;position:sticky;top:16px}.editor h2{font-size:18px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 16px}.preview{width:175px;height:175px;border-radius:17px;display:grid;place-items:center;background:#f0edff;border:1px dashed #d5cff5;margin:0 auto 17px;overflow:hidden}.preview canvas{display:block;width:150px;height:150px;max-width:calc(100% - 20px);max-height:calc(100% - 20px)}.field{margin:13px 0}.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}.colors{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.colors input[type=color]{width:38px;height:35px;padding:2px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd;cursor:pointer}.tone-swatch{width:30px;height:30px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #bbb;background:#fff;font-size:24px;line-height:20px;cursor:pointer;padding:0}.tone-swatch.active{outline:2px solid #6c4df6;outline-offset:2px}.tone-reset{border:1px solid var(--line);border-radius:9px;background:white;padding:6px 9px;font-size:12px;cursor:pointer}.select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.gradient-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.preset{border:1px solid var(--line);background:#fafaff;color:#55566c;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:650;cursor:pointer}.preset:hover{border-color:#b9aaff;background:#f0edff}
+.editor{padding:20px;position:sticky;top:16px}.editor h2{font-size:18px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 16px}.preview{width:175px;height:175px;border-radius:17px;display:grid;place-items:center;background:transparent;border:1px dashed #d5cff5;margin:0 auto 17px;overflow:hidden}.preview canvas{display:block;width:150px;height:150px;max-width:calc(100% - 20px);max-height:calc(100% - 20px)}.field{margin:13px 0}.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}.colors{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.colors input[type=color]{width:38px;height:35px;padding:2px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd;cursor:pointer}.tone-swatch{width:30px;height:30px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #bbb;background:#fff;font-size:24px;line-height:20px;cursor:pointer;padding:0}.tone-swatch.active{outline:2px solid #6c4df6;outline-offset:2px}.tone-reset{border:1px solid var(--line);border-radius:9px;background:white;padding:6px 9px;font-size:12px;cursor:pointer}.select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.gradient-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.preset{border:1px solid var(--line);background:#fafaff;color:#55566c;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:650;cursor:pointer}.preset:hover{border-color:#b9aaff;background:#f0edff}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.btn{border:0;border-radius:11px;padding:12px 10px;font-weight:750;cursor:pointer}.primary{background:var(--brand);color:white}.secondary{background:#f0edff;color:var(--brand)}.hint{font-size:11px;line-height:1.5;color:var(--muted);margin:14px 0 0}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(15px);background:#201a3b;color:white;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);z-index:5}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.editor{position:static;grid-row:1}.preview{width:150px;height:150px}.preview canvas{width:110px;height:110px;max-width:calc(100% - 20px);max-height:calc(100% - 20px)}}
@@ -37,10 +37,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
       <div class="preview" id="preview"><canvas id="emojiCanvas" width="512" height="512" aria-label="Coloured emoji preview"></canvas></div>
       <div class="field"><label>Background colour</label><div class="colors"><input type="color" id="bgColor" value="#f0edff"><button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-color="#f0edff" style="background:#f0edff" aria-label="Lavender"></button><button class="swatch" data-color="#fff0d9" style="background:#fff0d9" aria-label="Peach"></button><button class="swatch" data-color="#e2f8ec" style="background:#e2f8ec" aria-label="Mint"></button><button class="swatch" data-color="#ffe5ec" style="background:#ffe5ec" aria-label="Pink"></button><button class="swatch" data-color="#e2f1ff" style="background:#e2f1ff" aria-label="Light blue"></button><button class="swatch" data-color="#111827" style="background:#111827" aria-label="Midnight black" title="Midnight black"></button><button class="swatch" data-color="#1e293b" style="background:#1e293b" aria-label="Charcoal" title="Charcoal"></button><button class="swatch" data-color="#312e81" style="background:#312e81" aria-label="Dark indigo" title="Dark indigo"></button><button class="swatch" data-color="#3b0764" style="background:#3b0764" aria-label="Dark purple" title="Dark purple"></button><button class="swatch" data-color="#064e3b" style="background:#064e3b" aria-label="Dark green" title="Dark green"></button><button class="swatch" data-color="#3f1d2e" style="background:#3f1d2e" aria-label="Dark burgundy" title="Dark burgundy"></button></div><p class="hint">Includes light and dark backgrounds. Choose a dark shade to make light emojis stand out.</p></div>
       <div class="field"><label>Sticker shape</label><select class="select" id="shape"><option value="circle">Perfect circle</option><option value="square">Square</option><option value="round" selected>Rounded square</option><option value="soft">Soft square</option></select></div>
-      <div class="field"><label>Emoji size <span id="sizeValue">100%</span></label><input class="select" type="range" id="stickerSize" min="50" max="130" value="100" style="padding:0;accent-color:#6c4df6"></div>
+      <div class="field"><label>Emoji size <span id="sizeValue">100%</span></label><input class="select" type="range" id="stickerSize" min="50" max="100" value="100" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Sticker padding <span id="paddingValue">24 px</span></label><input class="select" type="range" id="stickerPadding" min="0" max="100" value="24" style="padding:0;accent-color:#6c4df6"></div>
-      <div class="field"><label>Horizontal position <span id="positionXValue">0</span></label><input class="select" type="range" id="positionX" min="-100" max="100" value="0" style="padding:0;accent-color:#6c4df6"></div>
-      <div class="field"><label>Vertical position <span id="positionYValue">0</span></label><input class="select" type="range" id="positionY" min="-100" max="100" value="0" style="padding:0;accent-color:#6c4df6"></div>
+      <div class="field"><label>Horizontal position <span id="positionXValue">0</span></label><input class="select" type="range" id="positionX" min="-40" max="40" value="0" style="padding:0;accent-color:#6c4df6"></div>
+      <div class="field"><label>Vertical position <span id="positionYValue">0</span></label><input class="select" type="range" id="positionY" min="-40" max="40" value="0" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Emoji colour</label><div class="colors"><input type="color" id="emojiColor" value="#6c4df6"><button class="swatch" data-emoji-color="#6c4df6" style="background:#6c4df6" aria-label="Purple"></button><button class="swatch" data-emoji-color="#ef4444" style="background:#ef4444" aria-label="Red"></button><button class="swatch" data-emoji-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button><button class="swatch" data-emoji-color="#16a34a" style="background:#16a34a" aria-label="Green"></button><button class="swatch" data-emoji-color="#f59e0b" style="background:#f59e0b" aria-label="Gold"></button><button class="swatch" data-emoji-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-emoji-color="#fff7cc" style="background:#fff7cc" aria-label="Cream" title="Cream"></button><button class="swatch" data-emoji-color="#ffd6e7" style="background:#ffd6e7" aria-label="Light pink" title="Light pink"></button><button class="swatch" data-emoji-color="#bfdbfe" style="background:#bfdbfe" aria-label="Baby blue" title="Baby blue"></button><button class="swatch" data-emoji-color="#ddd6fe" style="background:#ddd6fe" aria-label="Lavender" title="Lavender"></button><button class="swatch" data-emoji-color="#bbf7d0" style="background:#bbf7d0" aria-label="Mint" title="Mint"></button></div><p class="hint">Try white, cream or pastel emoji colours on a dark background.</p></div>
       <div class="field"><label>Emoji colour style</label><select class="select" id="emojiColorStyle"><option value="solid" selected>Solid colour</option><option value="gradient">Gradient colour</option></select></div>
       <div class="field" id="gradientControls" hidden><label>Gradient colours</label><div class="colors"><input type="color" id="gradientStart" value="#ff4d9d" aria-label="Gradient start colour"><span class="hint">to</span><input type="color" id="gradientEnd" value="#6c4df6" aria-label="Gradient end colour"></div><p class="hint">Quick pastel combinations</p><div class="gradient-presets"><button type="button" class="preset" data-gradient-preset="#ffd6e7|#ddd6fe">Baby pink → Lavender</button><button type="button" class="preset" data-gradient-preset="#fff7cc|#fed7aa">Cream → Peach</button><button type="button" class="preset" data-gradient-preset="#bbf7d0|#bfdbfe">Mint → Baby blue</button><button type="button" class="preset" data-gradient-preset="#fef08a|#fbcfe8">Light yellow → Pink</button><button type="button" class="preset" data-gradient-preset="#ffffff|#bae6fd">White → Sky blue</button><button type="button" class="preset" data-gradient-preset="#fbcfe8|#bfdbfe">Soft pink → Powder blue</button><button type="button" class="preset" data-gradient-preset="#ffedd5|#fef3c7">Pale peach → Butter yellow</button><button type="button" class="preset" data-gradient-preset="#e9d5ff|#fce7f3">Lilac → Blush pink</button><button type="button" class="preset" data-gradient-preset="#cffafe|#dbeafe">Ice blue → Pale blue</button><button type="button" class="preset" data-gradient-preset="#d1fae5|#f0fdf4">Soft mint → Very light green</button><button type="button" class="preset" data-gradient-preset="#fef9c3|#ecfccb">Vanilla → Pale lime</button><button type="button" class="preset" data-gradient-preset="#f3e8ff|#e0f2fe">Pale violet → Cloud blue</button></div><p class="hint">Choose a preset or customise both colours above.</p></div>
@@ -117,9 +117,9 @@ function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.c
 search.addEventListener("input",renderGrid);
 renderSkinToneButtons();
 document.getElementById("bgColor").addEventListener("input",e=>{setBg(e.target.value)});
-function setBg(c){const names={"#ffffff":"White","#f0edff":"Lavender","#fff0d9":"Peach","#e2f8ec":"Mint","#ffe5ec":"Pink","#e2f1ff":"Light blue","#111827":"Midnight black","#1e293b":"Charcoal","#312e81":"Dark indigo","#3b0764":"Dark purple","#064e3b":"Dark green","#3f1d2e":"Dark burgundy"};document.getElementById("preview").style.background=c;document.getElementById("bgColor").value=c}
+function setBg(c){document.getElementById("bgColor").value=c;drawPreview();}
 document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>setBg(b.dataset.color));
-document.getElementById("shape").onchange=e=>{let p=document.getElementById("preview"),shape=e.target.value;p.style.borderRadius=shape==="circle"?"50%":shape==="square"?"0":shape==="soft"?"34px":"17px"};
+
 document.getElementById("emojiColor").addEventListener("input",e=>setEmojiColor(e.target.value));
 document.getElementById("tearColor").addEventListener("input",e=>{tearColor=e.target.value;tearColorActive=true;drawPreview();});
 document.querySelectorAll("[data-emoji-color]").forEach(b=>b.onclick=()=>setEmojiColor(b.dataset.emojiColor));
@@ -191,14 +191,26 @@ function makeTintedEmojiCanvas(){
   t.putImageData(img,0,0);
   return tmp;
 }
+function drawStickerBackground(ctx){
+  const padding=Number(document.getElementById("stickerPadding").value);
+  const bg=document.getElementById("bgColor").value;
+  const shape=document.getElementById("shape").value;
+  const inset=padding;
+  const side=512-inset*2;
+  ctx.save();
+  ctx.fillStyle=bg;
+  ctx.beginPath();
+  if(shape==="circle")ctx.arc(256,256,side/2,0,Math.PI*2);
+  else if(shape==="square")ctx.rect(inset,inset,side,side);
+  else{const radius=shape==="soft"?Math.min(145,side/3):Math.min(92,side/5);ctx.roundRect(inset,inset,side,side,radius);}
+  ctx.fill();
+  ctx.restore();
+}
 function drawEmojiPlacement(ctx){
   const size=Number(document.getElementById("stickerSize").value);
-  const padding=Number(document.getElementById("stickerPadding").value);
   const x=Number(document.getElementById("positionX").value);
   const y=Number(document.getElementById("positionY").value);
-  const available=512-padding*2;
-  const scale=(available/512)*(size/100);
-  const drawSize=512*scale;
+  const drawSize=512*(size/100);
   ctx.drawImage(makeTintedEmojiCanvas(),256-drawSize/2+x,256-drawSize/2+y,drawSize,drawSize);
 }
 function updateStickerControls(){
@@ -209,8 +221,22 @@ function updateStickerControls(){
   drawPreview();
 }
 ["stickerSize","stickerPadding","positionX","positionY"].forEach(id=>document.getElementById(id).addEventListener("input",updateStickerControls));
-function drawPreview(){const c=document.getElementById("emojiCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,512,512);drawEmojiPlacement(ctx);}
-function makeStickerBlob(){return new Promise((resolve,reject)=>{let canvas=document.createElement("canvas");canvas.width=canvas.height=512;let ctx=canvas.getContext("2d"),bg=document.getElementById("bgColor").value,shape=document.getElementById("shape").value;ctx.fillStyle=bg;ctx.beginPath();if(shape==="circle")ctx.arc(256,256,256,0,Math.PI*2);else if(shape==="square")ctx.rect(0,0,512,512);else{let radius=shape==="soft"?145:92;ctx.roundRect(0,0,512,512,radius);}ctx.fill();drawEmojiPlacement(ctx);canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("PNG export failed")),"image/png");});}
+function drawPreview(){
+  const c=document.getElementById("emojiCanvas"),ctx=c.getContext("2d");
+  ctx.clearRect(0,0,512,512);
+  drawStickerBackground(ctx);
+  drawEmojiPlacement(ctx);
+}
+function makeStickerBlob(){
+  return new Promise((resolve,reject)=>{
+    let canvas=document.createElement("canvas");canvas.width=canvas.height=512;
+    let ctx=canvas.getContext("2d");
+    drawStickerBackground(ctx);
+    drawEmojiPlacement(ctx);
+    canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("PNG export failed")),"image/png");
+  });
+}
+document.getElementById("shape").addEventListener("change",drawPreview);
 document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(getSelectedEmoji());toast("Original emoji text copied!")}catch(e){toast("Clipboard access unavailable — emoji: "+selected)}};
 document.getElementById("copyImage").onclick=async()=>{try{let blob=await makeStickerBlob();if(!navigator.clipboard||!window.ClipboardItem)throw new Error();await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Coloured emoji image copied!")}catch(e){toast("Image copy needs a supported browser and secure website connection. Use Download PNG instead.")}};
 document.getElementById("download").onclick=async()=>{try{let blob=await makeStickerBlob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="emojia-coloured-sticker.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast("Coloured PNG downloaded!")}catch(e){toast("Could not create PNG in this browser. Please try another browser.")}};
