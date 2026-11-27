@@ -38,7 +38,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
       <div class="field"><label>Background colour</label><div class="colors"><input type="color" id="bgColor" value="#f0edff"><button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-color="#f0edff" style="background:#f0edff" aria-label="Lavender"></button><button class="swatch" data-color="#fff0d9" style="background:#fff0d9" aria-label="Peach"></button><button class="swatch" data-color="#e2f8ec" style="background:#e2f8ec" aria-label="Mint"></button><button class="swatch" data-color="#ffe5ec" style="background:#ffe5ec" aria-label="Pink"></button><button class="swatch" data-color="#e2f1ff" style="background:#e2f1ff" aria-label="Light blue"></button><button class="swatch" data-color="#111827" style="background:#111827" aria-label="Midnight black" title="Midnight black"></button><button class="swatch" data-color="#1e293b" style="background:#1e293b" aria-label="Charcoal" title="Charcoal"></button><button class="swatch" data-color="#312e81" style="background:#312e81" aria-label="Dark indigo" title="Dark indigo"></button><button class="swatch" data-color="#3b0764" style="background:#3b0764" aria-label="Dark purple" title="Dark purple"></button><button class="swatch" data-color="#064e3b" style="background:#064e3b" aria-label="Dark green" title="Dark green"></button><button class="swatch" data-color="#3f1d2e" style="background:#3f1d2e" aria-label="Dark burgundy" title="Dark burgundy"></button></div><p class="hint">Includes light and dark backgrounds. Choose a dark shade to make light emojis stand out.</p></div>
       <div class="field"><label>Sticker shape</label><select class="select" id="shape"><option value="circle">Perfect circle</option><option value="square">Square</option><option value="round" selected>Rounded square</option><option value="soft">Soft square</option></select></div>
       <div class="field"><label>Emoji size <span id="sizeValue">100%</span></label><input class="select" type="range" id="stickerSize" min="50" max="100" value="100" style="padding:0;accent-color:#6c4df6"></div>
-      <div class="field"><label>Sticker padding <span id="paddingValue">24 px</span></label><input class="select" type="range" id="stickerPadding" min="0" max="100" value="24" style="padding:0;accent-color:#6c4df6"></div>
+      <div class="field"><label>Sticker padding <span id="paddingValue">8 px</span></label><input class="select" type="range" id="stickerPadding" min="0" max="40" value="8" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Horizontal position <span id="positionXValue">0</span></label><input class="select" type="range" id="positionX" min="-120" max="120" value="0" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Vertical position <span id="positionYValue">0</span></label><input class="select" type="range" id="positionY" min="-120" max="120" value="0" style="padding:0;accent-color:#6c4df6"></div>
       <div class="field"><label>Emoji colour</label><div class="colors"><input type="color" id="emojiColor" value="#6c4df6"><button class="swatch" data-emoji-color="#6c4df6" style="background:#6c4df6" aria-label="Purple"></button><button class="swatch" data-emoji-color="#ef4444" style="background:#ef4444" aria-label="Red"></button><button class="swatch" data-emoji-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button><button class="swatch" data-emoji-color="#16a34a" style="background:#16a34a" aria-label="Green"></button><button class="swatch" data-emoji-color="#f59e0b" style="background:#f59e0b" aria-label="Gold"></button><button class="swatch" data-emoji-color="#ffffff" style="background:#ffffff" aria-label="White" title="White"></button><button class="swatch" data-emoji-color="#fff7cc" style="background:#fff7cc" aria-label="Cream" title="Cream"></button><button class="swatch" data-emoji-color="#ffd6e7" style="background:#ffd6e7" aria-label="Light pink" title="Light pink"></button><button class="swatch" data-emoji-color="#bfdbfe" style="background:#bfdbfe" aria-label="Baby blue" title="Baby blue"></button><button class="swatch" data-emoji-color="#ddd6fe" style="background:#ddd6fe" aria-label="Lavender" title="Lavender"></button><button class="swatch" data-emoji-color="#bbf7d0" style="background:#bbf7d0" aria-label="Mint" title="Mint"></button></div><p class="hint">Try white, cream or pastel emoji colours on a dark background.</p></div>
@@ -230,14 +230,14 @@ function drawEmojiPlacement(ctx){
   const emojiCanvas=makeTintedEmojiCanvas();
   const drawSize=512*(size/100), scale=drawSize/512;
   const bounds=getEmojiVisibleBounds(emojiCanvas);
-  const halfW=Math.max(0,(bounds.right-bounds.left+1)*scale/2);
-  const halfH=Math.max(0,(bounds.bottom-bounds.top+1)*scale/2);
-  const safeRadius=256-8-padding;
-  // Constrain the visible emoji, not its transparent canvas, inside the shape.
-  const maxX=Math.max(0,Math.min(safeRadius-halfW,safeRadius-halfH));
-  const maxY=Math.max(0,Math.min(safeRadius-halfW,safeRadius-halfH));
-  const x=Math.max(-maxX,Math.min(maxX,requestedX));
-  const y=Math.max(-maxY,Math.min(maxY,requestedY));
+  const left=(bounds.left-256)*scale, right=(bounds.right-256)*scale;
+  const top=(bounds.top-256)*scale, bottom=(bounds.bottom-256)*scale;
+  // Keep only a slim clear gap between the emoji and the sticker edge.
+  const safeEdge=248-padding;
+  const minX=-safeEdge-left, maxX=safeEdge-right;
+  const minY=-safeEdge-top, maxY=safeEdge-bottom;
+  const x=Math.max(minX,Math.min(maxX,requestedX));
+  const y=Math.max(minY,Math.min(maxY,requestedY));
   ctx.drawImage(emojiCanvas,256-drawSize/2+x,256-drawSize/2+y,drawSize,drawSize);
 }
 function updateStickerControls(){
