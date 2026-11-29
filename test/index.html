@@ -182,9 +182,22 @@ function makeTintedEmojiCanvas(){
         const x=(i/4)%size,y=Math.floor((i/4)/size);
         const mix=Math.max(0,Math.min(1,(x+y)/(2*(size-1))));
         const rgb=emojiColorStyle==="gradient"?startRgb.map((v,k)=>v+(endRgb[k]-v)*mix):solidRgb;
-        img.data[i]=rgb[0]*lum;
-        img.data[i+1]=rgb[1]*lum;
-        img.data[i+2]=rgb[2]*lum;
+        // For 😭, recolour only the yellow face pixels. Keep eyes, brows,
+        // tears, teeth, mouth and all other non-yellow details untouched.
+        const maxChannel=Math.max(originalR,originalG,originalB);
+        const minChannel=Math.min(originalR,originalG,originalB);
+        const saturation=maxChannel===0?0:(maxChannel-minChannel)/maxChannel;
+        const hueYellow=originalR>originalG*0.78 &&
+          originalG>originalB*1.12 &&
+          originalR>105 && originalG>85 &&
+          originalB<Math.min(originalR,originalG)*0.92 &&
+          saturation>0.16 && lum>0.22;
+        const shouldTintFace=selected==="😭" && hueYellow;
+        if(selected!=="😭" || shouldTintFace){
+          img.data[i]=rgb[0]*lum;
+          img.data[i+1]=rgb[1]*lum;
+          img.data[i+2]=rgb[2]*lum;
+        }
       }
     }
   }
